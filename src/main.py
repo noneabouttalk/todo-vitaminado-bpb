@@ -20,9 +20,9 @@ class Tarea(ft.Column):                # cada tarea es una columna (hereda de ft
     nombre: str = ""                   # el texto con el que se crea la tarea
     prioridad: str = "media"           # alta, media o baja; si no se indica ninguna, media
     # Huecos donde la app mete funciones suyas al crear la tarea, para que la tarea pueda avisarla:
-    on_borrar: Callable | None = None     # guarda eliminar_tarea de la app: la llamo al pulsar la papelera
-    on_cambio: Callable | None = None     # guarda update de la app: la llamo al marcar o desmarcar
-    on_comprobar: Callable | None = None  # guarda comprobar_repetidas de la app: la llamo al guardar una edición
+    on_borrar: Callable | None = None     # guarda eliminar_tarea de la app: se llama al pulsar la papelera
+    on_cambio: Callable | None = None     # guarda update de la app: se llama al marcar o desmarcar
+    on_comprobar: Callable | None = None  # guarda comprobar_repetidas de la app: se llama al guardar una edición
 
     def init(self):                                   # se ejecuta al crear cada tarea: aquí se monta lo que se ve
         self.completada = False                       # guarda si la tarea está hecha (empieza sin hacer)
@@ -212,7 +212,7 @@ class AppTareas(ft.Column):            # la app es una columna con todo lo de ar
 
     def comprobar_repetidas(self, text, excluir=None):   # True si ya existe una tarea con ese texto (2.4.3)
         for tarea in self.tareas.controls:               # recorre cada tarea
-            if tarea is excluir:                         # si es la que estoy editando...
+            if tarea is excluir:                         # si es la que se está editando...
                 continue                                 # ...la salta (no se compara con ella misma)
             if text.lower() == tarea.casilla.label.lower():   # compara en minúsculas (pepe = PEPE)
                 return True
@@ -263,11 +263,11 @@ class AppTareas(ft.Column):            # la app es una columna con todo lo de ar
         try:
             if sys.platform == "emscripten":                           # la app va dentro del navegador (versión web, Pyodide)
                 from pyodide.http import pyfetch                       # descarga propia del navegador (solo existe en la web)
-                respuesta = await pyfetch(url)                         # espero la respuesta sin bloquear
+                respuesta = await pyfetch(url)                         # se espera la respuesta sin bloquear
                 datos = await respuesta.json()                         # en pyfetch, leer el json también se espera
             else:                                                      # escritorio y móvil
                 async with httpx.AsyncClient() as cliente:             # "navegador" asíncrono
-                    respuesta = await cliente.get(url)                 # espero la respuesta sin bloquear
+                    respuesta = await cliente.get(url)                 # se espera la respuesta sin bloquear
                 datos = respuesta.json()                               # lista de diccionarios
         except (httpx.HTTPError, OSError):                             # si falla internet o la web (httpx o pyfetch)
             datos = []                                                 # no se carga nada y la app sigue funcionando

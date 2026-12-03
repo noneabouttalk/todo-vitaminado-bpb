@@ -1,7 +1,7 @@
 name: Compilar app (apk, Linux y Windows)
 
 on:
-  push:                     # cada vez que hago push
+  push:                     # en cada push
   workflow_dispatch:        # o a mano desde la pestaña Actions
 
 env:
@@ -12,7 +12,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest  # servidor Linux x86_64 (sí hay Android SDK)
     steps:
-      - uses: actions/checkout@v6             # descarga mi código
+      - uses: actions/checkout@v6             # descarga el código del repo
       - uses: astral-sh/setup-uv@v6           # instala uv (Python + dependencias)
       - uses: actions/setup-java@v5           # JDK 17 para Android
         with:
