@@ -8,7 +8,7 @@ from datetime import date, timedelta   # fechas: para saber si una tarea es de h
 from random import randint             # números al azar: para que algunas tareas sean "de ayer"
 from typing import Callable            # Callable = "aquí va una función" (para los campos on_...)
 import httpx                           # para pedir las tareas a la API de internet sin bloquear
-
+import sys
 import flet as ft                      # importamos flet y le llamamos ft para que sea más fácil
 
 
@@ -259,13 +259,17 @@ class AppTareas(ft.Column):            # la app es una columna con todo lo de ar
         self.update()
 
         # 2) Se piden las tareas a la API real (jsonplaceholder)
+        url = "https://jsonplaceholder.typicode.com/todos?_limit=5"
         try:
-            async with httpx.AsyncClient() as cliente:                 # "navegador" asíncrono
-                respuesta = await cliente.get(                         # espero la respuesta sin bloquear
-                    "https://jsonplaceholder.typicode.com/todos?_limit=5"
-                )
-            datos = respuesta.json()                                   # lista de diccionarios
-        except httpx.HTTPError:                                        # si falla internet o la web
+            if sys.platform == "emscripten":                           # la app va dentro del navegador (versión web, Pyodide)
+                from pyodide.http import pyfetch                       # descarga propia del navegador (solo existe en la web)
+                respuesta = await pyfetch(url)                         # espero la respuesta sin bloquear
+                datos = await respuesta.json()                         # en pyfetch, leer el json también se espera
+            else:                                                      # escritorio y móvil
+                async with httpx.AsyncClient() as cliente:             # "navegador" asíncrono
+                    respuesta = await cliente.get(url)                 # espero la respuesta sin bloquear
+                datos = respuesta.json()                               # lista de diccionarios
+        except (httpx.HTTPError, OSError):                             # si falla internet o la web (httpx o pyfetch)
             datos = []                                                 # no se carga nada y la app sigue funcionando
             self.nueva_tarea.error = "No se han podido cargar las tareas"
 
