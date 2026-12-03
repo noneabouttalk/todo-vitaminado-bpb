@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Compilar apk
-        run: uv run flet build apk --yes --verbose
+        run: uv run flet build apk --arch arm64-v8a --yes --verbose
       - uses: actions/upload-artifact@v4      # guarda el resultado para descargarlo
         with:
           name: todo-vitaminado-apk

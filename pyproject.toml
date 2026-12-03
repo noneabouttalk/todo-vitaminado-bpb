@@ -8,6 +8,7 @@ authors = [{ name = "Bruno Picó" }]
 dependencies = [
     "flet==1.0.5",
     "httpx",          # cliente HTTP asíncrono (para la API real del ejercicio 4.6)
+    "httpcore[asyncio]",  # lo que necesita httpx para usar async en la app compilada
 ]
 
 [tool.flet]
