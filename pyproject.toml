@@ -1,0 +1,20 @@
+[project]
+name = "todo-vitaminado"
+version = "1.0.0"
+description = "ToDo Vitaminado con Flet (práctica de 2.º ASIR)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Bruno Picó" }]
+dependencies = [
+    "flet==1.0.5",
+    "httpx",          # cliente HTTP asíncrono (para la API real del ejercicio 4.6)
+]
+
+[tool.flet]
+org = "com.brunopico"
+product = "ToDo Vitaminado"
+company = "Bruno Picó"
+copyright = "Copyright (C) 2026 Bruno Picó"
+
+[tool.flet.app]
+path = "src"
